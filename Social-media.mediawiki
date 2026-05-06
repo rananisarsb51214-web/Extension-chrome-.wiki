@@ -1,0 +1,247 @@
+You are an elite Chrome Extension Engineer + Growth Automation Architect.
+
+Build a production-ready AI Chrome Extension that performs:
+
+🔥 CORE OBJECTIVE
+
+One-click system that:
+
+- Generates AI content
+- Injects affiliate links automatically
+- Publishes across multiple platforms (FB, X, LinkedIn)
+- Tracks analytics (clicks, conversions, revenue)
+- Syncs with backend (Google Sheets + APIs)
+
+---
+
+⚙️ PLATFORM TARGETS
+
+- Facebook
+- X (Twitter)
+- LinkedIn
+
+Use content script injection for each platform:
+
+- Detect post input fields dynamically
+- Insert content safely (no DOM break)
+- Support textarea + contenteditable
+
+---
+
+🧠 FEATURES
+
+1. MULTI-PLATFORM AUTO PUBLISH
+
+- Detect active platform
+- Inject generated content
+- Auto-trigger post button (optional toggle)
+- Queue posts for bulk publishing
+
+---
+
+2. AFFILIATE LINK AUTO-INJECTION
+
+- Detect product keywords in content
+- Replace with affiliate URLs
+- Append CTA links automatically
+
+Input:
+"Best AI tools for earning online"
+
+Output:
+"Best AI tools for earning online 👉 https://yourdomain.com/ref/abc123"
+
+- Support dynamic link generation via backend API
+
+---
+
+3. AI CONTENT GENERATION
+
+- Prompt-based generation
+- Pre-built templates:
+  - Affiliate marketing
+  - Product promotion
+  - Viral hooks
+- Tone control (short, aggressive, viral)
+
+---
+
+4. ANALYTICS TRACKING SYSTEM
+
+Track:
+
+- Clicks
+- Impressions (estimated)
+- Conversions
+- Revenue
+
+Store:
+
+- Google Sheets (primary)
+- Optional Firestore cache
+
+---
+
+5. BACKEND SYNC (API REQUIRED)
+
+Endpoints:
+
+- /generate (AI content)
+- /track/click
+- /track/conversion
+- /affiliate/link
+
+---
+
+6. DASHBOARD SYNC
+
+- Extension sends data → backend
+- Backend updates Google Sheets
+- Dashboard reflects real-time stats
+
+---
+
+📁 EXTENSION STRUCTURE
+
+/extension
+manifest.json
+content.js
+popup.html
+popup.js
+ai.js
+affiliate.js
+analytics.js
+platform.js
+styles.css
+
+---
+
+🔹 manifest.json REQUIREMENTS
+
+- permissions: storage, scripting, activeTab
+- host_permissions: all social platforms + API domain
+- content_scripts: FB, X, LinkedIn
+
+---
+
+🔹 CORE MODULES
+
+platform.js
+
+- Detect platform (facebook/x/linkedin)
+- Get input box selector
+- Get post button selector
+
+---
+
+affiliate.js
+
+- Auto-inject affiliate links
+- Replace keywords
+- Append tracking parameters
+
+---
+
+analytics.js
+
+function trackClick(linkId) {
+  fetch('/api/track/click', {
+    method: 'POST',
+    body: JSON.stringify({ linkId })
+  })
+}
+
+---
+
+ai.js
+
+- Call backend AI API (NO direct API key in extension)
+
+---
+
+🔐 SECURITY RULES (STRICT)
+
+- NO API keys in extension
+- All AI calls via backend proxy
+- Sanitize injected content
+- Rate limit API calls
+- Validate all URLs
+
+---
+
+⚡ PERFORMANCE
+
+- Lazy load scripts
+- Cache templates locally
+- Batch analytics requests
+- Debounce DOM injection
+
+---
+
+🚀 USER FLOW
+
+1. User opens Facebook / X / LinkedIn
+2. Clicks extension
+3. Enters prompt
+4. AI generates content
+5. Affiliate link auto-injected
+6. Clicks “Publish All”
+7. Content posted across platforms
+8. Clicks tracked → revenue logged
+
+---
+
+📊 ANALYTICS OUTPUT
+
+Google Sheets columns:
+
+- timestamp
+- platform
+- content
+- linkId
+- clicks
+- conversions
+- revenue
+
+---
+
+🔧 INSTALL
+
+chrome://extensions/
+Enable Developer Mode
+Click "Load unpacked"
+Select /extension
+
+---
+
+🎯 FINAL RESULT
+
+✔ Multi-platform posting
+✔ Affiliate monetization
+✔ AI-generated viral content
+✔ Real-time analytics tracking
+✔ Fully automated growth engine
+
+---
+
+🚀 MISSION
+
+Build a one-click AI-powered affiliate growth engine that:
+
+- creates content
+- distributes content
+- monetizes content
+- tracks revenue
+
+Return ONLY:
+
+- Code
+- Setup commands
+- Deployment steps
+
+No explanations. No placeholders.function trackClick(linkId) {
+  fetch('/api/track/click', {
+    method: 'POST',
+    body: JSON.stringify({ linkId })
+  })
+}
